@@ -1,6 +1,11 @@
 {
-  "businessName": "Marta Bieskiewicz Makeup",
-  "email": "kontakt@example.com",
-  "address": { "street": "ul. Przykładowa 1", "postalCode": "70-000", "city": "Szczecin", "country": "PL" },
-  "social": {}
+  "businessName": "Makijaż Marta Bieskiewicz",
+  "email": "m.bieskiewicz@gmail.com",
+  "phone": "+48 884 335 430",
+  "address": { "street": "ul. Emilii Plater 92", "postalCode": "", "city": "Szczecin", "country": "PL" },
+  "areaServed": ["Szczecin", "Police", "Stargard", "Pasewalk", "Schwedt", "Berlin"],
+  "social": {
+    "instagram": "https://www.instagram.com/martabieskiewicz/",
+    "facebook": "https://www.facebook.com/martabieskiewiczmua"
+  }
 }
