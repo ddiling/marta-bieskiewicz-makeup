@@ -3,41 +3,41 @@
 # src/content/<collection>/<lang>/, which is what image() in src/content.config.ts expects.
 media:
   - name: photos
-    label: Photos
+    label: "Zdjęcia"
     input: src/assets/portfolio
     output: ../../../assets/portfolio
     extensions: [jpg, jpeg, png, webp]
 
 content:
   - name: settings
-    label: "Company settings"
+    label: "Ustawienia firmy"
     type: file
     path: src/content/settings/global.json
     format: json
     fields:
-      - { name: businessName, label: "Business name", type: string, required: true }
-      - { name: legalName, label: "Legal name", type: string }
-      - { name: nip, label: NIP, type: string }
-      - { name: email, label: Email, type: string, required: true }
-      - { name: phone, label: Phone, type: string }
+      - { name: businessName, label: "Nazwa firmy", type: string, required: true }
+      - { name: legalName, label: "Pełna nazwa prawna", type: string }
+      - { name: nip, label: "NIP", type: string }
+      - { name: email, label: "E-mail", type: string, required: true }
+      - { name: phone, label: "Telefon", type: string }
       - name: address
-        label: Address
+        label: "Adres"
         type: object
         fields:
-          - { name: street, label: Street, type: string, required: true }
-          - { name: postalCode, label: "Postal code", type: string, required: true }
-          - { name: city, label: City, type: string, default: Szczecin }
-          - { name: country, label: Country, type: string, default: PL }
-      - { name: areaServed, label: "Areas served", type: string, list: true }
+          - { name: street, label: "Ulica", type: string, required: true }
+          - { name: postalCode, label: "Kod pocztowy", type: string, required: true }
+          - { name: city, label: "Miasto", type: string, default: Szczecin }
+          - { name: country, label: "Kraj", type: string, default: PL }
+      - { name: areaServed, label: "Obsługiwane miejscowości", type: string, list: true }
       - name: social
-        label: "Social media"
+        label: "Media społecznościowe"
         type: object
         fields:
-          - { name: instagram, label: Instagram, type: string }
-          - { name: facebook, label: Facebook, type: string }
-          - { name: tiktok, label: TikTok, type: string }
+          - { name: instagram, label: "Instagram", type: string }
+          - { name: facebook, label: "Facebook", type: string }
+          - { name: tiktok, label: "TikTok", type: string }
   - name: portfolio_pl
-    label: Portfolio (Polski)
+    label: "Portfolio (Polski)"
     type: collection
     path: src/content/portfolio/pl
     format: yaml-frontmatter
@@ -45,24 +45,24 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
+      - { name: title, label: "Tytuł", type: string, required: true }
       - name: category
-        label: Category
+        label: "Kategoria"
         type: select
         required: true
         options:
           values:
-            - { value: makeup, label: Makijaże }
-            - { value: commercial, label: Projekty komercyjne }
-            - { value: sfx, label: Charakteryzacja SFX }
-      - { name: image, label: Photo, type: image, required: true, options: { media: photos } }
-      - { name: alt, label: "Alt text (describe the photo for screen readers)", type: string, required: true }
-      - { name: date, label: Date, type: date }
-      - { name: order, label: "Sort order", type: number }
-      - { name: translationLocked, label: "Lock translation (CI will not overwrite)", type: boolean, default: false }
-      - { name: sourceHash, label: "Source hash (set by CI, do not edit)", type: string }
+            - { value: makeup, label: "Makijaże" }
+            - { value: commercial, label: "Projekty komercyjne" }
+            - { value: sfx, label: "Charakteryzacja SFX" }
+      - { name: image, label: "Zdjęcie", type: image, required: true, options: { media: photos } }
+      - { name: alt, label: "Tekst alternatywny (opisz zdjęcie dla czytników ekranu)", type: string, required: true }
+      - { name: date, label: "Data", type: date }
+      - { name: order, label: "Kolejność", type: number }
+      - { name: translationLocked, label: "Zablokuj tłumaczenie (automat go nie nadpisze)", type: boolean, default: false }
+      - { name: sourceHash, label: "Hash źródła (ustawia automat, nie edytuj)", type: string }
   - name: portfolio_de
-    label: Portfolio (Deutsch)
+    label: "Portfolio (Deutsch)"
     type: collection
     path: src/content/portfolio/de
     format: yaml-frontmatter
@@ -70,24 +70,24 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
+      - { name: title, label: "Tytuł", type: string, required: true }
       - name: category
-        label: Category
+        label: "Kategoria"
         type: select
         required: true
         options:
           values:
-            - { value: makeup, label: Makijaże }
-            - { value: commercial, label: Projekty komercyjne }
-            - { value: sfx, label: Charakteryzacja SFX }
-      - { name: image, label: Photo, type: image, required: true, options: { media: photos } }
-      - { name: alt, label: "Alt text (describe the photo for screen readers)", type: string, required: true }
-      - { name: date, label: Date, type: date }
-      - { name: order, label: "Sort order", type: number }
-      - { name: translationLocked, label: "Lock translation (CI will not overwrite)", type: boolean, default: false }
-      - { name: sourceHash, label: "Source hash (set by CI, do not edit)", type: string }
+            - { value: makeup, label: "Makijaże" }
+            - { value: commercial, label: "Projekty komercyjne" }
+            - { value: sfx, label: "Charakteryzacja SFX" }
+      - { name: image, label: "Zdjęcie", type: image, required: true, options: { media: photos } }
+      - { name: alt, label: "Tekst alternatywny (opisz zdjęcie dla czytników ekranu)", type: string, required: true }
+      - { name: date, label: "Data", type: date }
+      - { name: order, label: "Kolejność", type: number }
+      - { name: translationLocked, label: "Zablokuj tłumaczenie (automat go nie nadpisze)", type: boolean, default: false }
+      - { name: sourceHash, label: "Hash źródła (ustawia automat, nie edytuj)", type: string }
   - name: portfolio_en
-    label: Portfolio (English)
+    label: "Portfolio (English)"
     type: collection
     path: src/content/portfolio/en
     format: yaml-frontmatter
@@ -95,24 +95,24 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
+      - { name: title, label: "Tytuł", type: string, required: true }
       - name: category
-        label: Category
+        label: "Kategoria"
         type: select
         required: true
         options:
           values:
-            - { value: makeup, label: Makijaże }
-            - { value: commercial, label: Projekty komercyjne }
-            - { value: sfx, label: Charakteryzacja SFX }
-      - { name: image, label: Photo, type: image, required: true, options: { media: photos } }
-      - { name: alt, label: "Alt text (describe the photo for screen readers)", type: string, required: true }
-      - { name: date, label: Date, type: date }
-      - { name: order, label: "Sort order", type: number }
-      - { name: translationLocked, label: "Lock translation (CI will not overwrite)", type: boolean, default: false }
-      - { name: sourceHash, label: "Source hash (set by CI, do not edit)", type: string }
+            - { value: makeup, label: "Makijaże" }
+            - { value: commercial, label: "Projekty komercyjne" }
+            - { value: sfx, label: "Charakteryzacja SFX" }
+      - { name: image, label: "Zdjęcie", type: image, required: true, options: { media: photos } }
+      - { name: alt, label: "Tekst alternatywny (opisz zdjęcie dla czytników ekranu)", type: string, required: true }
+      - { name: date, label: "Data", type: date }
+      - { name: order, label: "Kolejność", type: number }
+      - { name: translationLocked, label: "Zablokuj tłumaczenie (automat go nie nadpisze)", type: boolean, default: false }
+      - { name: sourceHash, label: "Hash źródła (ustawia automat, nie edytuj)", type: string }
   - name: offer_pl
-    label: Offer (Polski)
+    label: "Oferta (Polski)"
     type: collection
     path: src/content/offer/pl
     format: yaml-frontmatter
@@ -120,9 +120,9 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
+      - { name: title, label: "Tytuł", type: string, required: true }
       - name: pillar
-        label: Pillar
+        label: "Filar oferty"
         type: select
         required: true
         options:
@@ -131,26 +131,26 @@ content:
             - { value: lessons, label: "Lekcja makijażu / Cera dojrzała / Voucher" }
             - { value: training, label: "Szkolenie dla makijażystek / Szkoły" }
             - { value: sfx, label: "Charakteryzacja SFX" }
-      - { name: summary, label: Summary, type: text, required: true }
-      - { name: image, label: Photo, type: image, options: { media: photos } }
-      - { name: imageAlt, label: "Alt text (required if a photo is set)", type: string }
-      - { name: voucherAvailable, label: "Voucher available", type: boolean, default: false }
+      - { name: summary, label: "Krótki opis", type: text, required: true }
+      - { name: image, label: "Zdjęcie", type: image, options: { media: photos } }
+      - { name: imageAlt, label: "Tekst alternatywny (wymagany, gdy jest zdjęcie)", type: string }
+      - { name: voucherAvailable, label: "Dostępny voucher", type: boolean, default: false }
       - name: packages
-        label: Packages
+        label: "Pakiety"
         type: object
         list: true
         fields:
-          - { name: name, label: Name, type: string, required: true }
-          - { name: price, label: Price, type: number }
-          - { name: currency, label: Currency, type: string, default: PLN }
-          - { name: duration, label: Duration, type: string }
-          - { name: description, label: Description, type: text }
-      - { name: order, label: "Sort order", type: number }
-      - { name: body, label: Details, type: rich-text }
-      - { name: translationLocked, label: "Lock translation (CI will not overwrite)", type: boolean, default: false }
-      - { name: sourceHash, label: "Source hash (set by CI, do not edit)", type: string }
+          - { name: name, label: "Nazwa", type: string, required: true }
+          - { name: price, label: "Cena", type: number }
+          - { name: currency, label: "Waluta", type: string, default: PLN }
+          - { name: duration, label: "Czas trwania", type: string }
+          - { name: description, label: "Opis", type: text }
+      - { name: order, label: "Kolejność", type: number }
+      - { name: body, label: "Szczegóły", type: rich-text }
+      - { name: translationLocked, label: "Zablokuj tłumaczenie (automat go nie nadpisze)", type: boolean, default: false }
+      - { name: sourceHash, label: "Hash źródła (ustawia automat, nie edytuj)", type: string }
   - name: offer_de
-    label: Offer (Deutsch)
+    label: "Oferta (Deutsch)"
     type: collection
     path: src/content/offer/de
     format: yaml-frontmatter
@@ -158,9 +158,9 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
+      - { name: title, label: "Tytuł", type: string, required: true }
       - name: pillar
-        label: Pillar
+        label: "Filar oferty"
         type: select
         required: true
         options:
@@ -169,26 +169,26 @@ content:
             - { value: lessons, label: "Lekcja makijażu / Cera dojrzała / Voucher" }
             - { value: training, label: "Szkolenie dla makijażystek / Szkoły" }
             - { value: sfx, label: "Charakteryzacja SFX" }
-      - { name: summary, label: Summary, type: text, required: true }
-      - { name: image, label: Photo, type: image, options: { media: photos } }
-      - { name: imageAlt, label: "Alt text (required if a photo is set)", type: string }
-      - { name: voucherAvailable, label: "Voucher available", type: boolean, default: false }
+      - { name: summary, label: "Krótki opis", type: text, required: true }
+      - { name: image, label: "Zdjęcie", type: image, options: { media: photos } }
+      - { name: imageAlt, label: "Tekst alternatywny (wymagany, gdy jest zdjęcie)", type: string }
+      - { name: voucherAvailable, label: "Dostępny voucher", type: boolean, default: false }
       - name: packages
-        label: Packages
+        label: "Pakiety"
         type: object
         list: true
         fields:
-          - { name: name, label: Name, type: string, required: true }
-          - { name: price, label: Price, type: number }
-          - { name: currency, label: Currency, type: string, default: PLN }
-          - { name: duration, label: Duration, type: string }
-          - { name: description, label: Description, type: text }
-      - { name: order, label: "Sort order", type: number }
-      - { name: body, label: Details, type: rich-text }
-      - { name: translationLocked, label: "Lock translation (CI will not overwrite)", type: boolean, default: false }
-      - { name: sourceHash, label: "Source hash (set by CI, do not edit)", type: string }
+          - { name: name, label: "Nazwa", type: string, required: true }
+          - { name: price, label: "Cena", type: number }
+          - { name: currency, label: "Waluta", type: string, default: PLN }
+          - { name: duration, label: "Czas trwania", type: string }
+          - { name: description, label: "Opis", type: text }
+      - { name: order, label: "Kolejność", type: number }
+      - { name: body, label: "Szczegóły", type: rich-text }
+      - { name: translationLocked, label: "Zablokuj tłumaczenie (automat go nie nadpisze)", type: boolean, default: false }
+      - { name: sourceHash, label: "Hash źródła (ustawia automat, nie edytuj)", type: string }
   - name: offer_en
-    label: Offer (English)
+    label: "Oferta (English)"
     type: collection
     path: src/content/offer/en
     format: yaml-frontmatter
@@ -196,9 +196,9 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
+      - { name: title, label: "Tytuł", type: string, required: true }
       - name: pillar
-        label: Pillar
+        label: "Filar oferty"
         type: select
         required: true
         options:
@@ -207,26 +207,26 @@ content:
             - { value: lessons, label: "Lekcja makijażu / Cera dojrzała / Voucher" }
             - { value: training, label: "Szkolenie dla makijażystek / Szkoły" }
             - { value: sfx, label: "Charakteryzacja SFX" }
-      - { name: summary, label: Summary, type: text, required: true }
-      - { name: image, label: Photo, type: image, options: { media: photos } }
-      - { name: imageAlt, label: "Alt text (required if a photo is set)", type: string }
-      - { name: voucherAvailable, label: "Voucher available", type: boolean, default: false }
+      - { name: summary, label: "Krótki opis", type: text, required: true }
+      - { name: image, label: "Zdjęcie", type: image, options: { media: photos } }
+      - { name: imageAlt, label: "Tekst alternatywny (wymagany, gdy jest zdjęcie)", type: string }
+      - { name: voucherAvailable, label: "Dostępny voucher", type: boolean, default: false }
       - name: packages
-        label: Packages
+        label: "Pakiety"
         type: object
         list: true
         fields:
-          - { name: name, label: Name, type: string, required: true }
-          - { name: price, label: Price, type: number }
-          - { name: currency, label: Currency, type: string, default: PLN }
-          - { name: duration, label: Duration, type: string }
-          - { name: description, label: Description, type: text }
-      - { name: order, label: "Sort order", type: number }
-      - { name: body, label: Details, type: rich-text }
-      - { name: translationLocked, label: "Lock translation (CI will not overwrite)", type: boolean, default: false }
-      - { name: sourceHash, label: "Source hash (set by CI, do not edit)", type: string }
+          - { name: name, label: "Nazwa", type: string, required: true }
+          - { name: price, label: "Cena", type: number }
+          - { name: currency, label: "Waluta", type: string, default: PLN }
+          - { name: duration, label: "Czas trwania", type: string }
+          - { name: description, label: "Opis", type: text }
+      - { name: order, label: "Kolejność", type: number }
+      - { name: body, label: "Szczegóły", type: rich-text }
+      - { name: translationLocked, label: "Zablokuj tłumaczenie (automat go nie nadpisze)", type: boolean, default: false }
+      - { name: sourceHash, label: "Hash źródła (ustawia automat, nie edytuj)", type: string }
   - name: pages_pl
-    label: Pages (Polski)
+    label: "Podstrony (Polski)"
     type: collection
     path: src/content/pages/pl
     format: yaml-frontmatter
@@ -234,15 +234,15 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: description, label: "Meta description (max ~160 chars)", type: text, required: true }
-      - { name: heroImage, label: "Hero image", type: image, options: { media: photos } }
-      - { name: heroImageAlt, label: "Hero alt text", type: string }
-      - { name: body, label: Content, type: rich-text }
-      - { name: translationLocked, label: "Lock translation (CI will not overwrite)", type: boolean, default: false }
-      - { name: sourceHash, label: "Source hash (set by CI, do not edit)", type: string }
+      - { name: title, label: "Tytuł", type: string, required: true }
+      - { name: description, label: "Opis meta (maks. ok. 160 znaków)", type: text, required: true }
+      - { name: heroImage, label: "Zdjęcie główne", type: image, options: { media: photos } }
+      - { name: heroImageAlt, label: "Tekst alternatywny zdjęcia głównego", type: string }
+      - { name: body, label: "Treść", type: rich-text }
+      - { name: translationLocked, label: "Zablokuj tłumaczenie (automat go nie nadpisze)", type: boolean, default: false }
+      - { name: sourceHash, label: "Hash źródła (ustawia automat, nie edytuj)", type: string }
   - name: pages_de
-    label: Pages (Deutsch)
+    label: "Podstrony (Deutsch)"
     type: collection
     path: src/content/pages/de
     format: yaml-frontmatter
@@ -250,15 +250,15 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: description, label: "Meta description (max ~160 chars)", type: text, required: true }
-      - { name: heroImage, label: "Hero image", type: image, options: { media: photos } }
-      - { name: heroImageAlt, label: "Hero alt text", type: string }
-      - { name: body, label: Content, type: rich-text }
-      - { name: translationLocked, label: "Lock translation (CI will not overwrite)", type: boolean, default: false }
-      - { name: sourceHash, label: "Source hash (set by CI, do not edit)", type: string }
+      - { name: title, label: "Tytuł", type: string, required: true }
+      - { name: description, label: "Opis meta (maks. ok. 160 znaków)", type: text, required: true }
+      - { name: heroImage, label: "Zdjęcie główne", type: image, options: { media: photos } }
+      - { name: heroImageAlt, label: "Tekst alternatywny zdjęcia głównego", type: string }
+      - { name: body, label: "Treść", type: rich-text }
+      - { name: translationLocked, label: "Zablokuj tłumaczenie (automat go nie nadpisze)", type: boolean, default: false }
+      - { name: sourceHash, label: "Hash źródła (ustawia automat, nie edytuj)", type: string }
   - name: pages_en
-    label: Pages (English)
+    label: "Podstrony (English)"
     type: collection
     path: src/content/pages/en
     format: yaml-frontmatter
@@ -266,15 +266,15 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: description, label: "Meta description (max ~160 chars)", type: text, required: true }
-      - { name: heroImage, label: "Hero image", type: image, options: { media: photos } }
-      - { name: heroImageAlt, label: "Hero alt text", type: string }
-      - { name: body, label: Content, type: rich-text }
-      - { name: translationLocked, label: "Lock translation (CI will not overwrite)", type: boolean, default: false }
-      - { name: sourceHash, label: "Source hash (set by CI, do not edit)", type: string }
+      - { name: title, label: "Tytuł", type: string, required: true }
+      - { name: description, label: "Opis meta (maks. ok. 160 znaków)", type: text, required: true }
+      - { name: heroImage, label: "Zdjęcie główne", type: image, options: { media: photos } }
+      - { name: heroImageAlt, label: "Tekst alternatywny zdjęcia głównego", type: string }
+      - { name: body, label: "Treść", type: rich-text }
+      - { name: translationLocked, label: "Zablokuj tłumaczenie (automat go nie nadpisze)", type: boolean, default: false }
+      - { name: sourceHash, label: "Hash źródła (ustawia automat, nie edytuj)", type: string }
   - name: legal_pl
-    label: Legal (Polski)
+    label: "Dokumenty prawne (Polski)"
     type: collection
     path: src/content/legal/pl
     format: yaml-frontmatter
@@ -282,12 +282,12 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: description, label: Description, type: string, required: true }
-      - { name: updated, label: "Last updated", type: date, required: true }
-      - { name: body, label: Content, type: rich-text }
+      - { name: title, label: "Tytuł", type: string, required: true }
+      - { name: description, label: "Opis", type: string, required: true }
+      - { name: updated, label: "Ostatnia aktualizacja", type: date, required: true }
+      - { name: body, label: "Treść", type: rich-text }
   - name: legal_de
-    label: Legal (Deutsch)
+    label: "Dokumenty prawne (Deutsch)"
     type: collection
     path: src/content/legal/de
     format: yaml-frontmatter
@@ -295,12 +295,12 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: description, label: Description, type: string, required: true }
-      - { name: updated, label: "Last updated", type: date, required: true }
-      - { name: body, label: Content, type: rich-text }
+      - { name: title, label: "Tytuł", type: string, required: true }
+      - { name: description, label: "Opis", type: string, required: true }
+      - { name: updated, label: "Ostatnia aktualizacja", type: date, required: true }
+      - { name: body, label: "Treść", type: rich-text }
   - name: legal_en
-    label: Legal (English)
+    label: "Dokumenty prawne (English)"
     type: collection
     path: src/content/legal/en
     format: yaml-frontmatter
@@ -308,7 +308,7 @@ content:
     view:
       primary: title
     fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: description, label: Description, type: string, required: true }
-      - { name: updated, label: "Last updated", type: date, required: true }
-      - { name: body, label: Content, type: rich-text }
+      - { name: title, label: "Tytuł", type: string, required: true }
+      - { name: description, label: "Opis", type: string, required: true }
+      - { name: updated, label: "Ostatnia aktualizacja", type: date, required: true }
+      - { name: body, label: "Treść", type: rich-text }
