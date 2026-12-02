@@ -1,0 +1,6 @@
+{
+  "businessName": "Marta Bieskiewicz Makeup",
+  "email": "kontakt@example.com",
+  "address": { "street": "ul. Przykładowa 1", "postalCode": "70-000", "city": "Szczecin", "country": "PL" },
+  "social": {}
+}
