@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets'
+import type { BlockOf } from '@utils/blocks'
+
+interface Props {
+  block: BlockOf<'serviceCards'>
+}
+const { block } = Astro.props
+---
+
+<section class="my-16">
+  <div class="container">
+    {block.heading && <h2 class="mb-8">{block.heading}</h2>}
+    <ul class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {
+        block.cards.map((card) => (
+          <li class="flex flex-col gap-4 rounded-lg border border-(--border-color-subtle) p-6">
+            {card.image && (
+              <Image
+                src={card.image}
+                alt={card.imageAlt ?? ''}
+                width={600}
+                class="aspect-[4/3] w-full rounded-md object-cover"
+              />
+            )}
+            <h3>{card.title}</h3>
+            {card.text && <p>{card.text}</p>}
+            {card.linkHref && (
+              <a href={card.linkHref} class="mt-auto font-bold underline">
+                {card.linkLabel ?? card.title}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+// Polish (default locale, no URL prefix): src/content/pages/pl/<slug>.md -> /<slug>/
+// `home` is served by index.astro. Static routes (contact, portfolio, ...) take priority.
+import PageView from '@components/PageView.astro'
+import { getPages, slugOf } from '@utils/content'
+
+export async function getStaticPaths() {
+  const pages = await getPages('pl')
+  return pages
+    .filter((entry) => slugOf(entry.id) !== 'home')
+    .map((entry) => ({ params: { slug: slugOf(entry.id) }, props: { entry } }))
+}
+
+const { entry } = Astro.props
+---
+
+<PageView entry={entry} lang="pl" />

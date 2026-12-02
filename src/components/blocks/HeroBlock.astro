@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets'
+import { Link } from 'accessible-astro-components'
+import type { BlockOf } from '@utils/blocks'
+
+interface Props {
+  block: BlockOf<'hero'>
+  /** The first hero on a page owns the <h1>. */
+  isFirst?: boolean
+}
+const { block, isFirst = true } = Astro.props
+const Heading = isFirst ? 'h1' : 'h2'
+---
+
+<section class="my-16">
+  <div class="container">
+    <div class:list={['grid grid-cols-1 items-center gap-12', block.image && 'lg:grid-cols-2']}>
+      <div class="flex flex-col items-start gap-6">
+        <Heading class="text-5xl lg:text-7xl">{block.heading}</Heading>
+        {block.subheading && <p class="text-xl lg:text-2xl">{block.subheading}</p>}
+        {
+          block.ctaLabel && block.ctaHref && (
+            <Link href={block.ctaHref} isButton type="primary">
+              {block.ctaLabel}
+            </Link>
+          )
+        }
+      </div>
+      {
+        block.image && (
+          <Image
+            src={block.image}
+            alt={block.imageAlt ?? ''}
+            width={1000}
+            loading="eager"
+            class="h-auto w-full rounded-lg object-cover"
+          />
+        )
+      }
+    </div>
+  </div>
+</section>

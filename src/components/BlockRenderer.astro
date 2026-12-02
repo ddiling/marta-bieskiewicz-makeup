@@ -1,0 +1,38 @@
+---
+import type { Lang } from '../i18n/ui'
+import type { Block } from '@utils/blocks'
+import HeroBlock from './blocks/HeroBlock.astro'
+import TextImageBlock from './blocks/TextImageBlock.astro'
+import ServiceCardsBlock from './blocks/ServiceCardsBlock.astro'
+import PackagesBlock from './blocks/PackagesBlock.astro'
+import GalleryBlock from './blocks/GalleryBlock.astro'
+import FaqBlock from './blocks/FaqBlock.astro'
+import TestimonialsBlock from './blocks/TestimonialsBlock.astro'
+import CtaBlock from './blocks/CtaBlock.astro'
+import ContactInfoBlock from './blocks/ContactInfoBlock.astro'
+import BookingWindowBlock from './blocks/BookingWindowBlock.astro'
+
+interface Props {
+  blocks: Block[]
+  lang: Lang
+}
+const { blocks, lang } = Astro.props
+const firstHero = blocks.findIndex((b) => b._block === 'hero')
+---
+
+{
+  blocks.map((block, index) => (
+    <>
+      {block._block === 'hero' && <HeroBlock block={block} isFirst={index === firstHero} />}
+      {block._block === 'textImage' && <TextImageBlock block={block} />}
+      {block._block === 'serviceCards' && <ServiceCardsBlock block={block} />}
+      {block._block === 'packages' && <PackagesBlock block={block} lang={lang} />}
+      {block._block === 'gallery' && <GalleryBlock block={block} lang={lang} />}
+      {block._block === 'faq' && <FaqBlock block={block} lang={lang} />}
+      {block._block === 'testimonials' && <TestimonialsBlock block={block} lang={lang} />}
+      {block._block === 'cta' && <CtaBlock block={block} />}
+      {block._block === 'contactInfo' && <ContactInfoBlock block={block} lang={lang} />}
+      {block._block === 'bookingWindow' && <BookingWindowBlock block={block} lang={lang} />}
+    </>
+  ))
+}

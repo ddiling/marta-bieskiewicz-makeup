@@ -39,7 +39,8 @@
     "@astrojs/sitemap": "^3.7.3",
     "@tailwindcss/vite": "^4.2.4",
     "accessible-astro-components": "^5.9.0",
-    "astro-seo": "^1.1.0"
+    "astro-seo": "^1.1.0",
+    "marked": "^18.4.0"
   },
   "engines": {
     "node": ">=24.19.0",

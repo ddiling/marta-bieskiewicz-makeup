@@ -1,0 +1,31 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import DefaultLayout from '@layouts/DefaultLayout.astro'
+import BlockRenderer from '@components/BlockRenderer.astro'
+import { INTL_LOCALE, type Lang } from '../i18n/ui'
+
+interface Props {
+  entry: CollectionEntry<'pages'>
+  lang: Lang
+}
+const { entry, lang } = Astro.props
+const { Content } = await render(entry)
+const { title, description, heroImage, blocks } = entry.data
+const hasHero = blocks.some((b) => b._block === 'hero')
+const hasBody = !!entry.body?.trim()
+---
+
+<DefaultLayout lang={INTL_LOCALE[lang]} title={title} description={description} image={heroImage}>
+  {/* Every page needs exactly one <h1>: a hero block provides it, otherwise use the page title. */}
+  {!hasHero && <h1 class="container my-12 text-5xl">{title}</h1>}
+  <BlockRenderer blocks={blocks} lang={lang} />
+  {
+    hasBody && (
+      <div class="narrow container my-16">
+        <div class="space-content">
+          <Content />
+        </div>
+      </div>
+    )
+  }
+</DefaultLayout>

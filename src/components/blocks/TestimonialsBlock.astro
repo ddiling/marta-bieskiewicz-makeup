@@ -1,0 +1,35 @@
+---
+import { getTestimonials } from '@utils/content'
+import type { Lang } from '../../i18n/ui'
+import type { BlockOf } from '@utils/blocks'
+
+interface Props {
+  block: BlockOf<'testimonials'>
+  lang: Lang
+}
+const { block, lang } = Astro.props
+const items = await getTestimonials(lang, block.items)
+---
+
+{
+  items.length > 0 && (
+    <section class="my-16">
+      <div class="container">
+        {block.heading && <h2 class="mb-8">{block.heading}</h2>}
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => (
+            <figure class="flex flex-col gap-4 rounded-lg border border-(--border-color-subtle) p-6">
+              <blockquote class="text-lg">
+                <p>{item.data.quote}</p>
+              </blockquote>
+              <figcaption class="mt-auto font-bold">
+                {item.data.author}
+                {item.data.context && <span class="block text-sm font-normal">{item.data.context}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

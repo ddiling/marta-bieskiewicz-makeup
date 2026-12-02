@@ -1,0 +1,34 @@
+---
+import { Link } from 'accessible-astro-components'
+import { INTL_LOCALE, useUi, type Lang } from '../../i18n/ui'
+import type { BlockOf } from '@utils/blocks'
+
+interface Props {
+  block: BlockOf<'bookingWindow'>
+  lang: Lang
+}
+const { block, lang } = Astro.props
+const t = useUi(lang)
+// Evaluated at build time: rebuild the site daily so the state stays current.
+const now = Date.now()
+const state = block.opensAt && block.opensAt.getTime() > now ? 'soon' : block.closesAt && block.closesAt.getTime() < now ? 'closed' : 'open'
+const fmt = (d: Date) => new Intl.DateTimeFormat(INTL_LOCALE[lang], { dateStyle: 'long' }).format(d)
+---
+
+<section class="my-16">
+  <div class="narrow container">
+    <div class="space-content rounded-lg border-2 border-(--border-color) p-8">
+      <h2>{block.heading}</h2>
+      {block.text && <p>{block.text}</p>}
+      {state === 'soon' && block.opensAt && <p class="font-bold">{t.bookingOpens.replace('{date}', fmt(block.opensAt))}</p>}
+      {state === 'closed' && <p class="font-bold">{t.bookingClosed}</p>}
+      {
+        state === 'open' && block.buttonLabel && block.buttonHref && (
+          <Link href={block.buttonHref} isButton type="primary">
+            {block.buttonLabel}
+          </Link>
+        )
+      }
+    </div>
+  </div>
+</section>

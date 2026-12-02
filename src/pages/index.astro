@@ -2,10 +2,20 @@
 import DefaultLayout from '@layouts/DefaultLayout.astro'
 import Hero from '@components/Hero.astro'
 import FeaturedProjects from '@components/FeaturedProjects.astro'
+import PageView from '@components/PageView.astro'
+import { getPages, slugOf } from '@utils/content'
+
+// Render the CMS home page when it exists; otherwise fall back to the starter home.
+const home = (await getPages('pl')).find((entry) => slugOf(entry.id) === 'home')
 ---
 
-<DefaultLayout title="Marta Bieskiewicz" useTitleTemplate={false}>
-  <Hero />
-
-  <FeaturedProjects />
-</DefaultLayout>
+{
+  home ? (
+    <PageView entry={home} lang="pl" />
+  ) : (
+    <DefaultLayout lang="pl-PL" title="Marta Bieskiewicz" useTitleTemplate={false}>
+      <Hero />
+      <FeaturedProjects />
+    </DefaultLayout>
+  )
+}

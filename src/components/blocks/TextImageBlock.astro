@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets'
+import { renderMarkdown } from '@utils/markdown'
+import type { BlockOf } from '@utils/blocks'
+
+interface Props {
+  block: BlockOf<'textImage'>
+}
+const { block } = Astro.props
+const html = renderMarkdown(block.body)
+---
+
+<section class="my-16">
+  <div class="container">
+    <div class:list={['grid grid-cols-1 items-center gap-12', block.image && 'md:grid-cols-2']}>
+      <div class:list={['space-content', block.imagePosition === 'left' && 'md:order-2']}>
+        {block.heading && <h2>{block.heading}</h2>}
+        <div class="space-content" set:html={html} />
+      </div>
+      {
+        block.image && (
+          <Image
+            src={block.image}
+            alt={block.imageAlt ?? ''}
+            width={900}
+            class="h-auto w-full rounded-lg object-cover"
+          />
+        )
+      }
+    </div>
+  </div>
+</section>

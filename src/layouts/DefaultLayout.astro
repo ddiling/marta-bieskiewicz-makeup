@@ -10,6 +10,10 @@ import type { ImageMetadata } from 'astro'
 
 interface Props {
   /**
+   * BCP-47 language tag for <html lang>, e.g. 'pl-PL'
+   */
+  lang?: string
+  /**
    * The title of the page
    */
   title?: string
@@ -41,6 +45,7 @@ interface Props {
 }
 
 const {
+  lang = 'pl-PL',
   title = themeConfig.seo.title,
   description = themeConfig.seo.description ?? '',
   url = Astro.url.href,
@@ -56,7 +61,7 @@ const imagePath = image ? (typeof image === 'string' ? image : image.src) : '/so
 const imageUrl = new URL(imagePath, Astro.site).href
 ---
 
-<html lang="en" dir="ltr">
+<html lang={lang} dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

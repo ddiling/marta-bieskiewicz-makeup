@@ -1,0 +1,50 @@
+---
+import { getSettings } from '@utils/content'
+import { useUi, type Lang } from '../../i18n/ui'
+import type { BlockOf } from '@utils/blocks'
+
+interface Props {
+  block: BlockOf<'contactInfo'>
+  lang: Lang
+}
+const { block, lang } = Astro.props
+const t = useUi(lang)
+const s = await getSettings()
+// block.showForm is honoured once ContactForm.astro exists (Phase 4).
+---
+
+{
+  s && (
+    <section class="my-16">
+      <div class="narrow container">
+        {block.heading && <h2 class="mb-6">{block.heading}</h2>}
+        <dl class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-[max-content_1fr]">
+          <dt class="font-bold">{t.email}</dt>
+          <dd>
+            <a href={`mailto:${s.email}`}>{s.email}</a>
+          </dd>
+          {s.phone && (
+            <>
+              <dt class="font-bold">{t.phone}</dt>
+              <dd>
+                <a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a>
+              </dd>
+            </>
+          )}
+          <dt class="font-bold">{t.address}</dt>
+          <dd>
+            {s.address.street}, {[s.address.postalCode, s.address.city].filter(Boolean).join(' ')}
+          </dd>
+          {block.hours && (
+            <>
+              <dt class="font-bold">{t.hours}</dt>
+              <dd>{block.hours}</dd>
+            </>
+          )}
+          <dt class="font-bold">{t.areaServed}</dt>
+          <dd>{s.areaServed.join(', ')}</dd>
+        </dl>
+      </div>
+    </section>
+  )
+}

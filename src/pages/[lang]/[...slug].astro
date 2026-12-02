@@ -1,0 +1,20 @@
+---
+// German and English: src/content/pages/<lang>/<slug>.md -> /<lang>/<slug>/ ; `home` -> /<lang>/
+import PageView from '@components/PageView.astro'
+import { getPages, slugOf } from '@utils/content'
+
+export async function getStaticPaths() {
+  const paths = []
+  for (const lang of ['de', 'en'] as const) {
+    for (const entry of await getPages(lang)) {
+      const slug = slugOf(entry.id)
+      paths.push({ params: { lang, slug: slug === 'home' ? undefined : slug }, props: { entry, lang } })
+    }
+  }
+  return paths
+}
+
+const { entry, lang } = Astro.props
+---
+
+<PageView entry={entry} lang={lang} />
