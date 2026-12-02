@@ -32,7 +32,8 @@
     "prettier-plugin-tailwindcss": "^0.8.0",
     "sanitize-html": "^2.17.3",
     "sass": "^1.99.0",
-    "tailwindcss": "^4.2.4"
+    "tailwindcss": "^4.2.4",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

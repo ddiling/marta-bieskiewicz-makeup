@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content'
 import { z } from 'astro/zod'
 import { glob } from 'astro/loaders'
+import { refSlug } from './utils/refs'
 
 /**
  * Content layout: every localized collection is split by language folder
@@ -8,6 +9,9 @@ import { glob } from 'astro/loaders'
  * e.g. `pl/home`, `de/home`. Polish is the source language; DE/EN files are
  * produced by scripts/translate.mjs and may be locked against overwriting
  * with `translationLocked: true`.
+ *
+ * Cross-collection links (category, FAQ items, offers...) are Pages CMS
+ * `reference` fields. They store a repo path; `ref` reduces it to the slug.
  */
 export const LOCALES = ['pl', 'de', 'en'] as const
 
@@ -18,6 +22,10 @@ const translation = {
   /** Hash of the PL source this file was translated from (written by CI). */
   sourceHash: z.string().optional(),
 }
+
+/** A reference to another entry, resolved to its slug. */
+const ref = z.string().transform(refSlug)
+const refs = z.array(ref).default([])
 
 const settings = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/settings' }),
@@ -46,26 +54,66 @@ const settings = defineCollection({
   }),
 })
 
-const pages = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+/** Per-language site chrome: navigation, announcement bar, footer, SEO defaults. */
+const site = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/site' }),
+  schema: z.object({
+    navigation: z
+      .array(z.object({ label: z.string(), href: z.string() }))
+      .default([]),
+    announcement: z
+      .object({
+        enabled: z.boolean().default(false),
+        text: z.string().default(''),
+        href: z.string().optional(),
+      })
+      .default({ enabled: false, text: '' }),
+    footerText: z.string().default(''),
+    defaultDescription: z.string().default(''),
+    ...translation,
+  }),
+})
+
+/** Dynamic portfolio/gallery categories. The filename is the slug. */
+const categories = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/categories' }),
   schema: ({ image }) =>
     z.object({
-      title: z.string(),
-      description: z.string().max(170, 'Keep meta descriptions under ~160 characters'),
-      heroImage: image().optional(),
-      heroImageAlt: z.string().optional(),
+      name: z.string(),
+      description: z.string().optional(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      order: z.number().default(0),
       ...translation,
     }),
 })
 
-export const PORTFOLIO_CATEGORIES = ['makeup', 'commercial', 'sfx'] as const
+const faq = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/faq' }),
+  schema: z.object({
+    question: z.string(),
+    order: z.number().default(0),
+    ...translation,
+  }),
+})
+
+const testimonials = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
+  schema: z.object({
+    author: z.string(),
+    context: z.string().optional(),
+    quote: z.string(),
+    order: z.number().default(0),
+    ...translation,
+  }),
+})
 
 const portfolio = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/portfolio' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      category: z.enum(PORTFOLIO_CATEGORIES),
+      category: ref,
       image: image(),
       // WCAG 1.1.1: alt text is mandatory for every photo.
       alt: z.string().min(5, 'Describe the photo for screen readers'),
@@ -113,6 +161,107 @@ const legal = defineCollection({
   }),
 })
 
+/**
+ * Page builder blocks. The block type is stored in `_block` (Pages CMS default),
+ * so each Astro block component maps 1:1 to a variant below.
+ */
+const blocks = (image: () => z.ZodTypeAny) =>
+  z.discriminatedUnion('_block', [
+    z.object({
+      _block: z.literal('hero'),
+      heading: z.string(),
+      subheading: z.string().optional(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      ctaLabel: z.string().optional(),
+      ctaHref: z.string().optional(),
+    }),
+    z.object({
+      _block: z.literal('textImage'),
+      heading: z.string().optional(),
+      body: z.string(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      imagePosition: z.enum(['left', 'right']).default('right'),
+    }),
+    z.object({
+      _block: z.literal('serviceCards'),
+      heading: z.string().optional(),
+      cards: z
+        .array(
+          z.object({
+            title: z.string(),
+            text: z.string().optional(),
+            image: image().optional(),
+            imageAlt: z.string().optional(),
+            linkLabel: z.string().optional(),
+            linkHref: z.string().optional(),
+          }),
+        )
+        .default([]),
+    }),
+    z.object({
+      _block: z.literal('packages'),
+      heading: z.string().optional(),
+      offers: refs,
+      showPrices: z.boolean().default(true),
+    }),
+    z.object({
+      _block: z.literal('gallery'),
+      heading: z.string().optional(),
+      // Empty = all categories.
+      category: ref.optional(),
+      limit: z.number().optional(),
+      showFilters: z.boolean().default(true),
+    }),
+    z.object({
+      _block: z.literal('faq'),
+      heading: z.string().optional(),
+      items: refs,
+    }),
+    z.object({
+      _block: z.literal('testimonials'),
+      heading: z.string().optional(),
+      items: refs,
+    }),
+    z.object({
+      _block: z.literal('cta'),
+      heading: z.string(),
+      text: z.string().optional(),
+      buttonLabel: z.string(),
+      buttonHref: z.string(),
+      style: z.enum(['primary', 'secondary']).default('primary'),
+    }),
+    z.object({
+      _block: z.literal('contactInfo'),
+      heading: z.string().optional(),
+      hours: z.string().optional(),
+      showForm: z.boolean().default(true),
+    }),
+    z.object({
+      _block: z.literal('bookingWindow'),
+      heading: z.string(),
+      text: z.string().optional(),
+      opensAt: z.coerce.date().optional(),
+      closesAt: z.coerce.date().optional(),
+      buttonLabel: z.string().optional(),
+      buttonHref: z.string().optional(),
+    }),
+  ])
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string().max(170, 'Keep meta descriptions under ~160 characters'),
+      heroImage: image().optional(),
+      heroImageAlt: z.string().optional(),
+      blocks: z.array(blocks(image)).default([]),
+      ...translation,
+    }),
+})
+
 // Legacy starter collection, removed once the portfolio pages are rebuilt.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
@@ -124,4 +273,15 @@ const projects = defineCollection({
   }),
 })
 
-export const collections = { settings, pages, portfolio, offer, legal, projects }
+export const collections = {
+  settings,
+  site,
+  categories,
+  faq,
+  testimonials,
+  portfolio,
+  offer,
+  legal,
+  pages,
+  projects,
+}
