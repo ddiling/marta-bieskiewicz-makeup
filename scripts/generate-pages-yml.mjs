@@ -16,7 +16,7 @@ const build = (i) => {
 
   const translationFields = [
     f('translationLocked', ['Lock translation (CI will not overwrite)', 'Zablokuj tłumaczenie (automat go nie nadpisze)'], 'boolean', { default: false }),
-    f('sourceHash', ['Source hash (set by CI, do not edit)', 'Hash źródła (ustawia automat, nie edytuj)'], 'string'),
+    f('sourceHash', ['Source hash (set by CI, do not edit)', 'Hash źródła (ustawia automat, nie edytuj)'], 'string', { hidden: true }),
   ]
   const order = f('order', ['Sort order', 'Kolejność'], 'number')
   const photo = (extra = {}) => f('image', ['Photo', 'Zdjęcie'], 'image', { options: { media: 'photos' }, ...extra })
@@ -26,7 +26,7 @@ const build = (i) => {
     f(name, label, 'reference', { options: { collection, label: '{primary}', ...extra.options }, ...extra.top })
 
   // ---- page builder blocks (names must match _block variants in content.config.ts)
-  const blocksField = (l) => ({
+  const blocksField = () => ({
     name: 'blocks',
     label: t(['Page sections', 'Sekcje strony']),
     type: 'block',
@@ -51,22 +51,22 @@ const build = (i) => {
       ] },
       { name: 'packages', label: t(['Packages / prices', 'Pakiety i ceny']), fields: [
         heading(true),
-        ref('offers', ['Offers to show', 'Oferty do pokazania'], `offer_${l}`, { options: { multiple: true } }),
+        ref('offers', ['Offers to show', 'Oferty do pokazania'], 'offer', { options: { multiple: true } }),
         f('showPrices', ['Show prices', 'Pokaż ceny'], 'boolean', { default: true }),
       ] },
       { name: 'gallery', label: t(['Gallery', 'Galeria']), fields: [
         heading(true),
-        ref('category', ['Category (empty = all)', 'Kategoria (puste = wszystkie)'], `categories_${l}`),
+        ref('category', ['Category (empty = all)', 'Kategoria (puste = wszystkie)'], 'categories'),
         f('limit', ['Max photos', 'Maks. liczba zdjęć'], 'number'),
         f('showFilters', ['Show category filters', 'Pokaż filtry kategorii'], 'boolean', { default: true }),
       ] },
       { name: 'faq', label: t(['FAQ', 'FAQ (pytania i odpowiedzi)']), fields: [
         heading(true),
-        ref('items', ['Questions to show', 'Pytania do pokazania'], `faq_${l}`, { options: { multiple: true } }),
+        ref('items', ['Questions to show', 'Pytania do pokazania'], 'faq', { options: { multiple: true } }),
       ] },
       { name: 'testimonials', label: t(['Testimonials', 'Opinie klientów']), fields: [
         heading(true),
-        ref('items', ['Testimonials to show', 'Opinie do pokazania'], `testimonials_${l}`, { options: { multiple: true } }),
+        ref('items', ['Testimonials to show', 'Opinie do pokazania'], 'testimonials', { options: { multiple: true } }),
       ] },
       { name: 'cta', label: t(['Call to action banner', 'Baner z przyciskiem']), fields: [
         heading(), f('text', ['Text', 'Tekst'], 'text'),
@@ -100,9 +100,9 @@ const build = (i) => {
       f('author', ['Author', 'Autor'], 'string', req), f('context', ['Context (e.g. "Bride 2026")', 'Kontekst (np. „Panna młoda 2026”)'], 'string'),
       f('quote', ['Quote', 'Opinia'], 'text', req), order, ...translationFields,
     ],
-    portfolio: (l) => [
+    portfolio: () => [
       f('title', ['Title', 'Tytuł'], 'string', req),
-      ref('category', ['Category', 'Kategoria'], `categories_${l}`, { top: { required: true } }),
+      ref('category', ['Category', 'Kategoria'], 'categories', { top: { required: true } }),
       photo(req),
       f('alt', ['Alt text (describe the photo for screen readers)', 'Tekst alternatywny (opisz zdjęcie dla czytników ekranu)'], 'string', req),
       f('date', ['Date', 'Data'], 'date'), order, ...translationFields,
@@ -124,12 +124,12 @@ const build = (i) => {
       ] },
       order, f('body', ['Details', 'Szczegóły'], 'rich-text'), ...translationFields,
     ],
-    pages: (l) => [
+    pages: () => [
       f('title', ['Title', 'Tytuł'], 'string', req),
       f('description', ['Meta description (max ~160 chars)', 'Opis meta (maks. ok. 160 znaków)'], 'text', req),
       photo({ name: 'heroImage', label: t(['Hero image', 'Zdjęcie główne']) }),
       { ...photoAlt(['Hero alt text', 'Tekst alternatywny zdjęcia głównego']), name: 'heroImageAlt' },
-      blocksField(l),
+      blocksField(),
       f('body', ['Content', 'Treść'], 'rich-text'), ...translationFields,
     ],
     legal: () => [
@@ -144,21 +144,20 @@ const build = (i) => {
     portfolio: ['Portfolio', 'Portfolio'], offer: ['Offer', 'Oferta'], pages: ['Pages', 'Podstrony'], legal: ['Legal', 'Dokumenty prawne'],
   }
 
-  const collections = []
-  for (const key of ['categories', 'portfolio', 'offer', 'pages', 'faq', 'testimonials', 'legal']) {
-    for (const [l, ln] of Object.entries(LANGS)) {
-      collections.push({
-        name: `${key}_${l}`,
-        label: `${t(labels[key])} (${ln})`,
-        type: 'collection',
-        path: `src/content/${key}/${l}`,
-        format: 'yaml-frontmatter',
-        filename: '{primary}.md',
-        view: { primary: primary[key] ?? 'title' },
-        fields: fieldSets[key](l),
-      })
-    }
-  }
+  // One sidebar entry per type; Pages CMS adds the PL/DE/EN switcher.
+  // Layout: src/content/<type>/<lang>/<file>.md  (folder scheme, locale folder right after the collection path)
+  const i18nFolders = { scheme: 'files', path: { type: 'folder', position: 'collection' } }
+  const collections = ['portfolio', 'categories', 'offer', 'pages', 'faq', 'testimonials', 'legal'].map((key) => ({
+    name: key,
+    label: t(labels[key]),
+    type: 'collection',
+    path: `src/content/${key}`,
+    format: 'yaml-frontmatter',
+    filename: '{primary}.md',
+    view: { primary: primary[key] ?? 'title' },
+    i18n: i18nFolders,
+    fields: fieldSets[key](),
+  }))
 
   // ---- singletons
   const settings = {
@@ -177,9 +176,10 @@ const build = (i) => {
       ] },
     ],
   }
-  const siteFiles = Object.entries(LANGS).map(([l, ln]) => ({
-    name: `site_${l}`, label: `${t(['Menu, banner, footer', 'Menu, pasek informacyjny, stopka'])} (${ln})`, type: 'file',
-    path: `src/content/site/${l}.json`, format: 'json',
+  const siteFile = {
+    name: 'site', label: t(['Menu, banner, footer', 'Menu, pasek informacyjny, stopka']), type: 'file',
+    path: 'src/content/site/site.json', format: 'json',
+    i18n: { scheme: 'files', path: { type: 'folder', position: 'parent' } },
     fields: [
       { name: 'navigation', label: t(['Menu', 'Menu']), type: 'object', list: true, fields: [
         f('label', ['Label', 'Nazwa'], 'string', req), f('href', ['Link', 'Adres'], 'string', req),
@@ -191,18 +191,20 @@ const build = (i) => {
       f('defaultDescription', ['Default SEO description', 'Domyślny opis SEO'], 'text'),
       ...translationFields,
     ],
-  }))
+  }
 
   const doc = {
+    i18n: { default: 'pl', locales: Object.entries(LANGS).map(([code, label]) => ({ code, label })) },
     media: [{
       name: 'photos', label: t(['Photos', 'Zdjęcia']), input: 'src/assets/portfolio',
       output: '../../../assets/portfolio', extensions: ['jpg', 'jpeg', 'png', 'webp'],
     }],
-    content: [settings, ...siteFiles, ...collections],
+    content: [settings, siteFile, ...collections],
   }
   const header = `# Pages CMS configuration (https://pagescms.org). GENERATED by scripts/generate-pages-yml.mjs, edit the script, not this file.
 # Photos go to src/assets (not public/) so Astro optimizes them. The stored path is relative to
 # src/content/<collection>/<lang>/, which is what image() in src/content.config.ts expects.
+# i18n: the language switcher replaces per-language collections (one sidebar entry per content type).
 # Reference fields store the entry path; src/utils/refs.ts reduces it to a slug.
 `
   return header + stringify(doc, { lineWidth: 0 })

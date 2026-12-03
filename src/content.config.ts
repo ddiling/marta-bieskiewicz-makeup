@@ -56,7 +56,7 @@ const settings = defineCollection({
 
 /** Per-language site chrome: navigation, announcement bar, footer, SEO defaults. */
 const site = defineCollection({
-  loader: glob({ pattern: '*.json', base: './src/content/site' }),
+  loader: glob({ pattern: '**/*.json', base: './src/content/site' }),
   schema: z.object({
     navigation: z
       .array(z.object({ label: z.string(), href: z.string() }))
